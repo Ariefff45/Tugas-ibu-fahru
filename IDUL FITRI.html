@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idul Fitri </title><style>
+body{margin:0;font-family:Arial;background:#04140c;color:white;overflow-x:hidden}
+
+#bg{position:fixed;inset:0;background:url('https://i.imgur.com/8Km9tLL.jpg') center/cover;filter:brightness(.35);z-index:-2}
+
+header{text-align:center;padding:60px 20px}
+h1{font-size:52px;text-shadow:0 0 30px gold}
+
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+nav button{padding:12px 18px;border:none;border-radius:8px;background:gold;font-weight:bold;cursor:pointer}
+
+.section{display:none;max-width:900px;margin:auto;padding:30px}
+.active{display:block}
+
+.card{background:white;color:black;border-radius:15px;padding:25px;box-shadow:0 0 25px gold}
+
+footer{text-align:center;padding:20px}
+
+.player{position:fixed;font-size:40px;cursor:pointer}
+
+.toggle{position:fixed;top:10px;right:10px;padding:10px;background:gold;border:none;border-radius:8px;cursor:pointer}
+</style></head>
+<body><div id="bg"></div>
+<button class="toggle" onclick="mode()">🌙 Mode</button><header>
+<h1>🌙SELAMAT IDUL FITRI🌙</h1>
+
+<h2 id="count"></h2>
+</header><nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('game')">Game</button>
+<button onclick="show('leader')">Leaderboard</button>
+<button onclick="show('ucapan')">Ucapan</button>
+</nav><div id="home" class="section active"><div class="card"><h2>Selamat Idul Fitri</h2><p><h4>تَقَبَّلَ اللَّهُ مِنَّا وَمِنكُمْ، مِنَ الْعَائِدِينَ وَالْفَائِزِينَ</h4> <h4>"Taqabbalallahu minna wa minkum Minal ‘aidin wal faizin"</h4> Saya ingin meminta maaf kepada teman teman saya dan kepada semua orang yang pernah sakit hati dengan tindakan atau ucapan saya baik sengaja maupun tidak sengaja,saya berharap semoga kalian semua memaafkan kesalahan-kesalahan saya.Dan semoga amalan yang kita lakukan selama 30 hari dibulan suci ramadhan dapat diterima Allah Swt Aamiin. </p></div></div><div id="game" class="section"><div class="card"><h2>Game Tangkap Ketupat</h2><p>Masukkan nama:</p><input id="nama" style="padding:10px;width:100%"><br><br><button onclick="startGame()">Mulai</button><h3>Skor: <span id="score">0</span></h3></div></div><div id="leader" class="section"><div class="card"><h2>Leaderboard</h2><ol id="board"></ol></div></div><div id="ucapan" class="section"><div class="card"><h2>Kirim Ucapan</h2><textarea id="pesan" style="width:100%;padding:10px"></textarea><br><br><button onclick="saveUcapan()">Simpan</button><ul id="list"></ul></div></div><footer> Lebaran  2026</footer><script>
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+// countdown
+var t=new Date("March 20, 2026").getTime();
+setInterval(()=>{var d=t-new Date().getTime();var h=Math.floor(d/(1000*60*60*24));document.getElementById('count').innerHTML="Menuju Lebaran: "+h+" Hari"},1000);
+
+// mode
+let dark=true;function mode(){dark=!dark;document.body.style.background=dark?"#04140c":"#f4f4f4";document.body.style.color=dark?"white":"black"}
+
+// game system
+let score=0,player="";
+function startGame(){score=0;player=document.getElementById('nama').value;spawn()}
+function spawn(){var e=document.createElement('div');e.innerHTML="🍃";e.className="player";e.style.left=Math.random()*90+"vw";e.style.top=Math.random()*90+"vh";e.onclick=()=>{score++;document.getElementById('score').innerText=score;e.remove();saveScore()};document.body.appendChild(e);setTimeout(()=>e.remove(),2000);setTimeout(spawn,900)}
+
+function saveScore(){var data=JSON.parse(localStorage.getItem('scores')||"[]");data.push({n:player,s:score});data.sort((a,b)=>b.s-a.s);localStorage.setItem('scores',JSON.stringify(data));loadBoard()}
+
+function loadBoard(){var data=JSON.parse(localStorage.getItem('scores')||"[]");var html="";data.slice(0,10).forEach(d=>html+=`<li>${d.n} - ${d.s}</li>`);document.getElementById('board').innerHTML=html}
+loadBoard();
+
+// ucapan system
+function saveUcapan(){var p=document.getElementById('pesan').value;var data=JSON.parse(localStorage.getItem('ucapan')||"[]");data.push(p);localStorage.setItem('ucapan',JSON.stringify(data));loadUcapan()}
+function loadUcapan(){var data=JSON.parse(localStorage.getItem('ucapan')||"[]");document.getElementById('list').innerHTML=data.map(x=>`<li>${x}</li>`).join('')}
+loadUcapan();
+
+
+</script></body>
+</html>
